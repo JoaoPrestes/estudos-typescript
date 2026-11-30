@@ -14,27 +14,30 @@ function somarItens(...itens: ItemCompra[]): number {
 }
 
 function aplicarDesconto(valor: number, descontoPercentual = 0): number {
-  if (descontoPercentual < 0 && descontoPercentual > 100) {
-    throw new Error();
+  if (descontoPercentual < 0 || descontoPercentual > 100) {
+    throw new Error("Numero invalido.");
+  }
+  const precoFinal = valor * (1 - descontoPercentual / 100);
+  return precoFinal;
+}
+
+function exibirResumo(cliente: string, total: number, cupom?: string): void {
+  if (cupom?.trim()) {
+    console.log(
+      `nome do cliente: ${cliente}\n valor total: ${total.toFixed(2)}\ncupom: ${cupom}`,
+    );
   } else {
-    const precoFinal = valor * (1 - descontoPercentual / 100);
-    return precoFinal;
+    console.log(
+      `nome do cliente: ${cliente}\n valor total: ${total.toFixed(2)}`,
+    );
   }
 }
 
-function exibirResumo(cliente: string, total: number, cumpom?: string): void {
-  if (cumpom?.trim) {
-    console.log(`nome do cliente: ${cliente}\n
-            valor total: ${total}`);
-  } else {
-    console.log(`nome do cliente: ${cliente}\n
-            valor total: ${total}\n
-            cumpom: ${cumpom}`);
-  }
-}
-
-console.log(
-  somarItens({ nome: "bola", preco: 10 }, { nome: "copo", preco: 10 }),
+const resultadoSoma = somarItens(
+  { nome: "bola", preco: 10 },
+  { nome: "copo", preco: 10 },
 );
 
-aplicarDesconto();
+const resultadoComDesconto = aplicarDesconto(resultadoSoma, 10);
+
+exibirResumo("João", resultadoComDesconto);
